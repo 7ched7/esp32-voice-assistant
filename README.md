@@ -27,7 +27,7 @@ Connect your board and upload
 ![ESP32 Voice Assistant](images/project.jpg)
 
 ### Components
-- ESP32 microcontroller
+- ESP32-S3-DevKitC-1 microcontroller
 - INMP441 I2S digital microphone
 - SSD1306 OLED display
 - Push button
@@ -47,7 +47,7 @@ Connect your board and upload
 
 ## Features
 - Voice recording using INMP441 I2S microphone
-- Cloud-based Speech-to-Text
+- Google Speech-to-Text API 
 - On-device intent recognition model
 - Real-time data retrieval from public APIs
 - Output visualization on SSD1306 OLED display
