@@ -19,19 +19,19 @@ void displayText(
 ) {
 	display.clearDisplay();
 	display.setTextColor(WHITE);
-
+	
 	display.setTextSize(size1);
 	display.setCursor(0, 10);
 	display.println(line1);
-
+	
 	display.setTextSize(size2);
 	display.setCursor(0, 30);
 	display.println(line2);
-
+	
 	display.setTextSize(size3);
 	display.setCursor(0, 50);
 	display.println(line3);
-
+	
 	display.display(); 
 }
 
@@ -107,6 +107,11 @@ String speechToText(String base64Audio) {
 	json += "\"}}";
 
 	int httpCode = http.POST(json);
+	if (httpCode != HTTP_CODE_OK) {
+		displayText("An error occured while converting speech to text", String(httpCode));
+		return "";
+	}
+
 	String response = http.getString();
 
 	http.end();
@@ -114,7 +119,22 @@ String speechToText(String base64Audio) {
 	StaticJsonDocument<2048> resDoc;
 	DeserializationError err = deserializeJson(resDoc, response);
 
-	const char* text = resDoc["results"][0]["alternatives"][0]["transcript"];
+	if (err) {
+		displayText("JSON Parse Error");
+		return "";
+	}
+
+	JsonArray results = resDoc["results"].as<JsonArray>();
+	if (results.isNull() || results.size() == 0) {
+		return "";
+	}
+
+	JsonArray alternatives = results[0]["alternatives"].as<JsonArray>();
+	if (alternatives.isNull() || alternatives.size() == 0 || !alternatives[0].containsKey("transcript")) {
+		return "";
+	}
+
+	const char* text = alternatives[0]["transcript"];
 	return String(text);
 }
 
